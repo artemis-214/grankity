@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c6y7l6fam1aou" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="TileSet" uid="uid://3ftucp8rvunb" path="res://tilesets/top_down.tres" id="1_yqjtg"]
 [ext_resource type="TileSet" path="res://tilesets/side.tres" id="2_lnu2h"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
 
 [node name="game" type="Node2D" unique_id=1823275836]
 
@@ -15,3 +16,5 @@ tile_map_data = PackedByteArray("AAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAA
 tile_set = ExtResource("2_lnu2h")
 
 [node name="player" parent="." unique_id=1397417327 instance=ExtResource("1_uwrxv")]
+
+[node name="hud" parent="." instance=ExtResource("3_hud")]
