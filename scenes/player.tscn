@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c6y7l6fam1aou"]
+
+[ext_resource type="Texture2D" uid="uid://bjswhbmekpq2a" path="res://Assets/animations/top_idle_down/pixil-frame-0.png" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://d3wflawu3rmsj" path="res://Assets/animations/top_idle_down/pixil-frame-1.png" id="2_qhqgy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ifeun"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_g2els")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qhqgy")
+}],
+"loop": 1,
+"name": &"Topdownidle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1x3kl"]
+radius = 25.019993
+
+[node name="player" type="CharacterBody2D" unique_id=1397417327]
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1995135480]
+scale = Vector2(2.48, 2.48)
+sprite_frames = SubResource("SpriteFrames_ifeun")
+animation = &"Topdownidle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294876185]
+position = Vector2(0, 13)
+shape = SubResource("CircleShape2D_1x3kl")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=542601509]
