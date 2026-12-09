@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 90.0
+const SPEED = 130.0
 const JUMP_VELOCITY = -150.0
 const CRANK_TIME = 11.0
 
@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 		time_left -= delta
 		if time_left <= 0.0:
 			is_side = true
+			get_tree().set_group("crates", "is_side", true)
 
 	if is_side:
 		# Add the gravity.
@@ -33,3 +34,11 @@ func _physics_process(delta: float) -> void:
 		velocity = direction * SPEED
 
 	move_and_slide()
+
+	for i in get_slide_collision_count():
+		var hit := get_slide_collision(i)
+		if hit.get_collider().is_in_group("crates"):
+			# Side view: no pushing from above, or standing on a crate would shove it into the floor.
+			if is_side and abs(hit.get_normal().x) < 0.5:
+				continue
+			hit.get_collider().push(-hit.get_normal(), delta)

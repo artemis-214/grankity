@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/crate.gd" id="1_crate"]
+[ext_resource type="Texture2D" uid="uid://taavywgy2fjr" path="res://Assets/Items/crate.png" id="2_crate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(28, 28)
+
+[node name="crate" type="CharacterBody2D" groups=["crates"]]
+script = ExtResource("1_crate")
+
+[node name="sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_crate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_crate")

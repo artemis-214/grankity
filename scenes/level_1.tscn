@@ -1,20 +1,23 @@
 [gd_scene format=4 uid="uid://b53h8nln5tawm"]
 
-[ext_resource type="PackedScene" uid="uid://c6y7l6fam1aou" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="TileSet" uid="uid://3ftucp8rvunb" path="res://tilesets/top_down.tres" id="1_yqjtg"]
-[ext_resource type="TileSet" path="res://tilesets/side.tres" id="2_lnu2h"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="TileSet" uid="uid://3ftucp8rvunb" path="res://tilesets/top_down.tres" id="1_4nkto"]
+[ext_resource type="TileSet" uid="uid://cf5wl6w78h5pn" path="res://tilesets/side.tres" id="2_fcfvj"]
+[ext_resource type="PackedScene" uid="uid://c6y7l6fam1aou" path="res://scenes/player.tscn" id="3_pa8r4"]
+[ext_resource type="PackedScene" path="res://scenes/crate.tscn" id="4_15mv3"]
+[ext_resource type="PackedScene" uid="uid://c7b88nlkumk1h" path="res://scenes/hud.tscn" id="5_e3sih"]
 
-[node name="game" type="Node2D" unique_id=1823275836]
+[node name="level_1" type="Node2D" unique_id=1823275836]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=98746286]
 tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAAAAP//AAAAAAAAAAD/////AAAAAAAAAAAAAAAAAQAAAAAAAAD+/wAAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD//wIAAgAAAAAAAAAAAAEAAAAAAAAAAAACAAIAAQAAAAAAAAADAAAAAAAAAAAAAAADAP//AwAAAAAAADACAP//AAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP3/AAAAAAAAAAD///3/AAAAAAAAAAD+//3/AQAAAAAAAAD+//7/AAAAAAAAAAD9//7/AAAAAAAAAAD8//7/AgAAAAAAAAD9/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAADAP7/AQAAAAAAAAACAP7/AAAAAAAAAAD8////AAAAAAAAAAD7////AAAAAAAAAAD7//7/AAAAAAAAAAD7//3/AAAAAAAAAAD8//3/AAAAAAAAAAD+////AgAAAAAAAAD9////BgAAAAAAAAACAAEAAAAAAAAAAAAEAP7/AAAAAAAAAAADAP3/AAAAAAAAAAACAP3/AAAAAAAAAAABAP3/AAAAAAAAAAD///7/AAAAAAAAAAAEAAAAAAAAAAAAAAABAP//AAAAAAAAAAD7/wAAAQAAAAAAAAABAAAABQAAAAAAAFD9/wEAAgAAAAAAAAACAAAAAwAAAAAAAAD//wEABQAAAAAAAAD+/wEABAAAAAAAAAABAAEABAAAAAAAAAAEAAIABAAAAAAAAAAEAP//BAAAAAAAAAAEAP3/BAAAAAAAAAD9//3/BAAAAAAAAAD7/wEABAAAAAAAAAADAAIACAAAAAAAAAA=")
-tile_set = ExtResource("1_yqjtg")
+tile_set = ExtResource("1_4nkto")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="TileMapLayer" unique_id=328372790]
 tile_map_data = PackedByteArray("AAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAA=")
-tile_set = ExtResource("2_lnu2h")
+tile_set = ExtResource("2_fcfvj")
 
-[node name="player" parent="." unique_id=1397417327 instance=ExtResource("1_uwrxv")]
+[node name="player" parent="." unique_id=1397417327 instance=ExtResource("3_pa8r4")]
 
-[node name="hud" parent="." instance=ExtResource("3_hud")]
+[node name="crate" parent="." unique_id=651320491 instance=ExtResource("4_15mv3")]
+
+[node name="hud" parent="." unique_id=1202528061 instance=ExtResource("5_e3sih")]
