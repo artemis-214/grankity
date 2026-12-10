@@ -15,9 +15,9 @@ var is_side := false
 var death_y := INF
 
 var has_key := false
+var wind := Vector2.ZERO
 
-# Anush: these names are the folder names in Assets/animations (top_walk_ + one of these, etc).
-# New frames dropped in a folder don't show up by themselves, add them to the sprite's SpriteFrames in player.tscn too.
+# Anush: animation folder names
 const DIRECTIONS = ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
 var facing := Vector2.DOWN
 var facing_right := true
@@ -27,15 +27,17 @@ var landing := false
 
 
 func _ready() -> void:
-	# Savya: mask 2 is pits, mask 3 is filled pits, both set up in top_down.tres.
-	# Gravity off means pits are walls and filled pits are floor.
+	# 2 pits, 3 filled
 	set_collision_mask_value(2, true)
 	set_collision_mask_value(3, false)
 	z_index = 1
 
 	for layer in get_parent().find_children("*", "TileMapLayer", true, false):
 		var bottom: float = layer.to_global(layer.map_to_local(layer.get_used_rect().end)).y
-		death_y = bottom + 64.0 if death_y == INF else max(death_y, bottom + 64.0)
+		if death_y == INF:
+			death_y = bottom + 64.0
+		else:
+			death_y = max(death_y, bottom + 64.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -48,12 +50,13 @@ func _physics_process(delta: float) -> void:
 		get_tree().reload_current_scene()
 		return
 
-	# Savya: one-way flip. Once gravity's on it stays on till the level restarts.
+	# one-way flip
 	if not is_side:
 		time_left -= delta
 		if time_left <= 0.0:
 			is_side = true
 			get_tree().call_group("crates", "gravity_on", self)
+			get_tree().call_group("vents", "gravity_on")
 			set_collision_mask_value(2, false)
 			set_collision_mask_value(3, true)
 
@@ -73,16 +76,32 @@ func _physics_process(delta: float) -> void:
 		var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		velocity = direction * SPEED
 
+	apply_wind()
 	var was_in_air := is_side and not is_on_floor()
 	move_and_slide()
+	wind = Vector2.ZERO
 	animate(was_in_air)
 
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
 		if hit.get_collider().is_in_group("crates"):
 			if is_side and abs(hit.get_normal().x) < 0.5:
-				continue
+				continue # no pushing from above
 			hit.get_collider().push(-hit.get_normal(), delta)
+
+
+func apply_wind() -> void:
+	if wind.x != 0: # sideways air = lid
+		velocity.y = max(velocity.y, 0.0)
+	if not is_side:
+		velocity += wind
+		return
+	velocity.x += wind.x
+	# hover, don't rocket
+	if wind.y < 0:
+		velocity.y = min(velocity.y, wind.y)
+	if wind.y > 0:
+		velocity.y = max(velocity.y, wind.y)
 
 
 func animate(was_in_air: bool) -> void:
