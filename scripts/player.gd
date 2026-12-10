@@ -16,6 +16,15 @@ var death_y := INF
 
 var has_key := false
 
+# Anush: these names are the folder names in Assets/animations (top_walk_ + one of these, etc).
+# New frames dropped in a folder don't show up by themselves, add them to the sprite's SpriteFrames in player.tscn too.
+const DIRECTIONS = ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
+var facing := Vector2.DOWN
+var facing_right := true
+var landing := false
+
+@onready var sprite: AnimatedSprite2D = $sprite
+
 
 func _ready() -> void:
 	# Savya: mask 2 is pits, mask 3 is filled pits, both set up in top_down.tres.
@@ -64,7 +73,9 @@ func _physics_process(delta: float) -> void:
 		var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		velocity = direction * SPEED
 
+	var was_in_air := is_side and not is_on_floor()
 	move_and_slide()
+	animate(was_in_air)
 
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
@@ -72,3 +83,39 @@ func _physics_process(delta: float) -> void:
 			if is_side and abs(hit.get_normal().x) < 0.5:
 				continue
 			hit.get_collider().push(-hit.get_normal(), delta)
+
+
+func animate(was_in_air: bool) -> void:
+	var input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if input.x != 0:
+		facing_right = input.x > 0
+
+	if not is_side:
+		if input != Vector2.ZERO:
+			facing = input
+		var dir: String = DIRECTIONS[wrapi(roundi(facing.angle() / (PI / 4)), 0, 8)]
+		play_anim(("top_walk_" if input != Vector2.ZERO else "top_idle_") + dir)
+		return
+
+	var side := "_right" if facing_right else "_left"
+	if not is_on_floor():
+		landing = false
+		play_anim("side_jump" + side)
+		return
+
+	if was_in_air:
+		landing = true
+	if landing and (velocity.x != 0 or (sprite.animation.begins_with("side_land") and not sprite.is_playing())):
+		landing = false
+
+	if landing:
+		play_anim("side_land" + side)
+	elif velocity.x != 0:
+		play_anim("side_walk" + side)
+	else:
+		play_anim("side_idle" + side)
+
+
+func play_anim(anim: String) -> void:
+	if sprite.animation != anim:
+		sprite.play(anim)

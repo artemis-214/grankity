@@ -20,7 +20,7 @@ tile_map_data = PackedByteArray("AAABAAAAAQAAAAAAADACAAAAAQAAAAAAADADAAAAAQAAAAA
 tile_set = ExtResource("2_fcfvj")
 
 [node name="player" parent="." unique_id=1397417327 instance=ExtResource("3_pa8r4")]
-position = Vector2(240, 144)
+position = Vector2(176, 208)
 
 [node name="Camera2D" parent="player" index="2" unique_id=542601509]
 limit_left = 0
