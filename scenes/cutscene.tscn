@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://nan1wx68eytu"]
+
+[ext_resource type="Script" uid="uid://cj3qhaq6xekmv" path="res://scripts/cutscene.gd" id="1_a320b"]
+[ext_resource type="VideoStream" uid="uid://ch60lpkxa0ic6" path="res://Assets/cutscene.ogv" id="1_edmg7"]
+
+[node name="cutscene" type="Control" unique_id=515352104]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a320b")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1791382493]
+layout_mode = 0
+offset_right = 1939.3938
+offset_bottom = 1090.9089
+scale = Vector2(0.33, 0.33)
+stream = ExtResource("1_edmg7")
+autoplay = true

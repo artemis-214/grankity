@@ -14,6 +14,10 @@ config/name="Grankity"
 run/main_scene="uid://bh001yadmutfu"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Music="*uid://eh3ejwbfe6ks"
+
 [display]
 
 window/size/viewport_width=640
