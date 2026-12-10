@@ -14,7 +14,6 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# ceil so it shows 11 right at the start and only hits 0 on the flip.
 	if player.is_side:
 		queue_free()
 		return
