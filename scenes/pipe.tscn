@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://db5kq8eeof7qs"]
+
+[ext_resource type="Script" uid="uid://dl5ng3my7xwr8" path="res://scripts/pipe.gd" id="1_pipe"]
+[ext_resource type="Texture2D" uid="uid://clm31mqdm7vy" path="res://Assets/Items/teleport-pipe/brass-left.png" id="2_pipe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
+size = Vector2(28, 30)
+
+[node name="pipe" type="Area2D" unique_id=1488878683]
+script = ExtResource("1_pipe")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1446195501]
+texture = ExtResource("2_pipe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=608322113]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_pipe")
