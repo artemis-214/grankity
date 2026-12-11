@@ -22,7 +22,7 @@ func _ready() -> void:
 		if not count:
 			continue
 		pic.texture = count
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(7).timeout
 	
 	
 	
