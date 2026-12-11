@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 Music="*uid://eh3ejwbfe6ks"
+Pause="*uid://b88h8an3indlv"
 
 [display]
 
