@@ -16,7 +16,7 @@ script = ExtResource("1_l6cm7")
 layout_mode = 0
 offset_left = 280.0
 offset_top = 220.0
-offset_right = 322.0
+offset_right = 367.0
 offset_bottom = 286.0
 
 [node name="Play" type="Button" parent="VBoxContainer" unique_id=181520942]
@@ -28,8 +28,8 @@ layout_mode = 2
 text = "Quit"
 
 [node name="logo" type="AnimatedSprite2D" parent="." unique_id=709235229]
-position = Vector2(149, 26)
-scale = Vector2(0.16, 0.16)
+position = Vector2(183, 18)
+scale = Vector2(0.159375, 0.16)
 sprite_frames = ExtResource("2_ekxnf")
 autoplay = "default"
 frame = 31
