@@ -31,6 +31,8 @@ func _ready() -> void:
 	set_collision_mask_value(2, true)
 	set_collision_mask_value(3, false)
 	z_index = 1
+	
+
 
 	for layer in get_parent().find_children("*", "TileMapLayer", true, false):
 		var bottom: float = layer.to_global(layer.map_to_local(layer.get_used_rect().end)).y
