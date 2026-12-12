@@ -68,6 +68,7 @@ func _physics_process(delta: float) -> void:
 			set_collision_mask_value(2, false)
 			set_collision_mask_value(3, true)
 			platform_floor_layers = 0xFFFFFFFF
+			stand_on_crate()
 
 	if is_side:
 		# Add the gravity.
@@ -76,7 +77,7 @@ func _physics_process(delta: float) -> void:
 
 		# Handle jump.
 		var jumped := Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")
-		if jumped and is_on_floor():
+		if jumped and is_on_floor() and crates_on_head().is_empty():
 			velocity.y = JUMP_VELOCITY
 
 		velocity.x = Input.get_axis("ui_left", "ui_right") * SPEED
@@ -88,7 +89,13 @@ func _physics_process(delta: float) -> void:
 
 	apply_wind()
 	var was_in_air := is_side and not is_on_floor()
+	# crate on head pins you
+	var on_head := crates_on_head()
+	for crate in on_head:
+		add_collision_exception_with(crate)
 	move_and_slide()
+	for crate in on_head:
+		remove_collision_exception_with(crate)
 	wind = Vector2.ZERO
 	animate(was_in_air)
 
@@ -98,6 +105,29 @@ func _physics_process(delta: float) -> void:
 			if is_side and abs(hit.get_normal().x) < 0.5:
 				continue # no pushing from above
 			hit.get_collider().push(-hit.get_normal(), delta)
+
+
+# filled pit turns solid
+func stand_on_crate() -> void:
+	for layer in get_parent().find_children("*", "TileMapLayer", true, false):
+		if not layer.tile_set or not layer.tile_set.resource_path.ends_with("top_down.tres"):
+			continue
+		var cell: Vector2i = layer.local_to_map(layer.to_local(global_position))
+		while layer.get_cell_source_id(cell) in [28, 29]:
+			global_position.y = layer.to_global(layer.map_to_local(cell)).y - 32.0
+			cell += Vector2i.UP
+
+
+func crates_on_head() -> Array:
+	var found := []
+	if not is_side or velocity.y < 0:
+		return found
+	var ignored := get_collision_exceptions()
+	for crate in get_tree().get_nodes_in_group("crates"):
+		var d: Vector2 = crate.global_position - global_position
+		if abs(d.x) < 26.0 and d.y < -17.0 and d.y > -25.0 and not crate in ignored:
+			found.append(crate)
+	return found
 
 
 func apply_wind() -> void:
