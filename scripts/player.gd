@@ -32,6 +32,7 @@ func _ready() -> void:
 	set_collision_mask_value(2, true)
 	set_collision_mask_value(3, false)
 	z_index = 1
+	platform_floor_layers = 0 # crates don't carry you
 	
 
 
@@ -66,6 +67,7 @@ func _physics_process(delta: float) -> void:
 			get_tree().call_group("vents", "gravity_on")
 			set_collision_mask_value(2, false)
 			set_collision_mask_value(3, true)
+			platform_floor_layers = 0xFFFFFFFF
 
 	if is_side:
 		# Add the gravity.

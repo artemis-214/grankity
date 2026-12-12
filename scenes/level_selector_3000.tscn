@@ -40,3 +40,7 @@ text = "Level 3"
 [node name="leve_4" type="Button" parent="VBoxContainer" unique_id=1084715294]
 layout_mode = 2
 text = "Level 4"
+
+[node name="level_5" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 5"
