@@ -11,6 +11,7 @@ const JUMP_VELOCITY = -4.0 * JUMP_HEIGHT / AIR_TIME
 const GRAVITY = 8.0 * JUMP_HEIGHT / (AIR_TIME * AIR_TIME)
 
 var time_left := CRANK_TIME
+var has_moved := false
 var is_side := false
 var death_y := INF
 
@@ -54,7 +55,11 @@ func _physics_process(delta: float) -> void:
 
 	# one-way flip
 	if not is_side:
-		time_left -= delta
+		# timer waits for you
+		if Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") != Vector2.ZERO:
+			has_moved = true
+		if has_moved:
+			time_left -= delta
 		if time_left <= 0.0:
 			is_side = true
 			get_tree().call_group("crates", "gravity_on", self)
@@ -68,7 +73,8 @@ func _physics_process(delta: float) -> void:
 			velocity.y += GRAVITY * delta
 
 		# Handle jump.
-		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		var jumped := Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")
+		if jumped and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 
 		velocity.x = Input.get_axis("ui_left", "ui_right") * SPEED
