@@ -31,6 +31,7 @@ limit_left = 0
 limit_top = 0
 limit_right = 1088
 limit_bottom = 384
+position_smoothing_enabled = true
 
 [node name="crate_a" parent="." unique_id=311546177 instance=ExtResource("4_crate")]
 position = Vector2(176, 80)
